@@ -396,6 +396,35 @@
             border-bottom: 1px solid var(--border-color);
         }
 
+        /* CABEÇALHO EDITÁVEL PARA TRABALHADORES TEMPORÁRIOS */
+        .temp-worker-input {
+            width: 100%;
+            height: 14px;
+            border: 1px dashed transparent;
+            background: transparent;
+            text-align: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: #1e293b;
+            font-family: inherit;
+            padding: 0 2px;
+            margin: 0;
+            outline: none;
+            cursor: text;
+        }
+
+        .temp-worker-input:hover {
+            border-color: var(--prf-blue);
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 3px;
+        }
+
+        .temp-worker-input:focus {
+            border: 1px solid var(--prf-blue);
+            background: #ffffff;
+            border-radius: 3px;
+        }
+
         .zone-title {
             font-size: 9px; 
             font-weight: bold; 
@@ -477,6 +506,10 @@
         
         .card.prio-vermelho { background-color: #ef5350 !important; border: none; }
         .card.prio-vermelho * { color: #ffffff !important; }
+
+        /* NOVA CATEGORIA: PEÇAS COM SOLDADORA */
+        .card.prio-peças-com-soldadora, .card.prio-pecas-com-soldadora { background-color: #43a047 !important; border: none; }
+        .card.prio-peças-com-soldadora *, .card.prio-pecas-com-soldadora * { color: #ffffff !important; }
 
         /* MODO DE COMPATIBILIDADE PARA OBRAS ANTIGAS */
         .card.prio-laranja, .card.prio-média, .card.prio-media { background-color: #ff9800 !important; border: none; }
@@ -937,6 +970,7 @@
                 <option value="Vermelho">🔴 Máxima</option>
                 <option value="Laranja">🟠 Requisição Interna</option>
                 <option value="Amarelo" selected>🟡 Pintura Externa</option>
+                <option value="Peças com soldadora">🟢 Peças com soldadora</option>
                 <option value="Normal">🔵 Normal</option>
                 <option value="Raio X">🟣 Raio X</option>
                 <option value="Retrabalho">🔘 Retrabalho</option>
@@ -1019,6 +1053,18 @@
                                 <div class="column-content" data-board="main" data-fase="Em Fila" data-setor="Tubistas" data-operador="Neto"></div>
                                 <div class="zone-title">Pendente</div>
                                 <div class="column-content" data-board="main" data-fase="Pendente" data-setor="Tubistas" data-operador="Neto"></div>
+                            </div>
+                            <!-- Coluna Editável sem nome para Trabalhador Temporário (Tubistas) -->
+                            <div class="worker-lane">
+                                <div class="worker-title">
+                                    <input type="text" id="temp-tubista-1" class="temp-worker-input" placeholder="" title="Clique para escrever o nome do trabalhador temporário" oninput="guardarNomeTemporario('Temp-Tubista-1', this.value)" onblur="renderizarKanbanComFiltro()" onkeydown="if(event.key==='Enter'){this.blur();}">
+                                </div>
+                                <div class="zone-title" style="background:#e0e7ff; color:#3730a3;">Em Execução</div>
+                                <div class="column-content" data-board="main" data-fase="Produção" data-setor="Tubistas" data-operador="Temp-Tubista-1"></div>
+                                <div class="zone-title">Em Fila</div>
+                                <div class="column-content" data-board="main" data-fase="Em Fila" data-setor="Tubistas" data-operador="Temp-Tubista-1"></div>
+                                <div class="zone-title">Pendente</div>
+                                <div class="column-content" data-board="main" data-fase="Pendente" data-setor="Tubistas" data-operador="Temp-Tubista-1"></div>
                             </div>
                             <div class="sector-done-lane">
                                 <div class="worker-title">✅ Concluído</div>
@@ -1131,6 +1177,30 @@
                                 <div class="column-content" data-board="main" data-fase="Em Fila" data-setor="Soldadores" data-operador="Luís"></div>
                                 <div class="zone-title">Pendente</div>
                                 <div class="column-content" data-board="main" data-fase="Pendente" data-setor="Soldadores" data-operador="Luís"></div>
+                            </div>
+                            <!-- Coluna Editável 1 sem nome para Trabalhador Temporário (Soldadores) -->
+                            <div class="worker-lane">
+                                <div class="worker-title">
+                                    <input type="text" id="temp-soldador-1" class="temp-worker-input" placeholder="" title="Clique para escrever o nome do trabalhador temporário" oninput="guardarNomeTemporario('Temp-Soldador-1', this.value)" onblur="renderizarKanbanComFiltro()" onkeydown="if(event.key==='Enter'){this.blur();}">
+                                </div>
+                                <div class="zone-title" style="background:#e0e7ff; color:#3730a3;">Em Execução</div>
+                                <div class="column-content" data-board="main" data-fase="Produção" data-setor="Soldadores" data-operador="Temp-Soldador-1"></div>
+                                <div class="zone-title">Em Fila</div>
+                                <div class="column-content" data-board="main" data-fase="Em Fila" data-setor="Soldadores" data-operador="Temp-Soldador-1"></div>
+                                <div class="zone-title">Pendente</div>
+                                <div class="column-content" data-board="main" data-fase="Pendente" data-setor="Soldadores" data-operador="Temp-Soldador-1"></div>
+                            </div>
+                            <!-- Coluna Editável 2 sem nome para Trabalhador Temporário (Soldadores) -->
+                            <div class="worker-lane">
+                                <div class="worker-title">
+                                    <input type="text" id="temp-soldador-2" class="temp-worker-input" placeholder="" title="Clique para escrever o nome do trabalhador temporário" oninput="guardarNomeTemporario('Temp-Soldador-2', this.value)" onblur="renderizarKanbanComFiltro()" onkeydown="if(event.key==='Enter'){this.blur();}">
+                                </div>
+                                <div class="zone-title" style="background:#e0e7ff; color:#3730a3;">Em Execução</div>
+                                <div class="column-content" data-board="main" data-fase="Produção" data-setor="Soldadores" data-operador="Temp-Soldador-2"></div>
+                                <div class="zone-title">Em Fila</div>
+                                <div class="column-content" data-board="main" data-fase="Em Fila" data-setor="Soldadores" data-operador="Temp-Soldador-2"></div>
+                                <div class="zone-title">Pendente</div>
+                                <div class="column-content" data-board="main" data-fase="Pendente" data-setor="Soldadores" data-operador="Temp-Soldador-2"></div>
                             </div>
                             <div class="sector-done-lane">
                                 <div class="worker-title">✅ Concluído</div>
@@ -1442,6 +1512,13 @@
                 <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;" id="kpi-pintura-detalhes">⚖️ 0.0 Kg | 📏 0.0"</div>
                 <div class="kpi-value-highlight" id="kpi-pintura-horas">⏱️ 0h00</div>
             </div>
+            <!-- Peças com soldadora (Verde) -->
+            <div class="kpi-card" style="border-left-color: #43a047;">
+                <div class="kpi-title" style="color: #43a047;">Peças com soldadora (Verde)</div>
+                <div class="kpi-value" id="kpi-soldadora-unid">0 Unid</div>
+                <div style="font-size: 13px; color: var(--text-secondary); margin-top: 4px;" id="kpi-soldadora-detalhes">⚖️ 0.0 Kg | 📏 0.0"</div>
+                <div class="kpi-value-highlight" id="kpi-soldadora-horas">⏱️ 0h00</div>
+            </div>
             <!-- Normal -->
             <div class="kpi-card" style="border-left-color: #cbd5e1;">
                 <div class="kpi-title" style="color: #64748b;">Normal (Sem Destaque)</div>
@@ -1598,6 +1675,7 @@
                 <option value="Vermelho">🔴 Prioridade Máxima</option>
                 <option value="Laranja">🟠 Requisição Interna</option>
                 <option value="Amarelo">🟡 Pintura Externa</option>
+                <option value="Peças com soldadora">🟢 Peças com soldadora</option>
                 <option value="Normal">🔵 Normal</option>
                 <option value="Raio X">🟣 Raio X</option>
                 <option value="Retrabalho">🔘 Retrabalho</option>
@@ -1747,6 +1825,32 @@
             return `${h}h${m < 10 ? '0' : ''}${m}`;
         }
 
+        // =====================================================
+        // GESTÃO DAS COLUNAS EDITÁVEIS DE TRABALHADORES TEMPORÁRIOS
+        // =====================================================
+        const tempWorkerSlots = [
+            { id: 'Temp-Tubista-1', inputId: 'temp-tubista-1', storageKey: 'prf_temp_tubista_1' },
+            { id: 'Temp-Soldador-1', inputId: 'temp-soldador-1', storageKey: 'prf_temp_soldador_1' },
+            { id: 'Temp-Soldador-2', inputId: 'temp-soldador-2', storageKey: 'prf_temp_soldador_2' }
+        ];
+
+        function guardarNomeTemporario(slotId, valor) {
+            const slot = tempWorkerSlots.find(s => s.id === slotId);
+            if (slot) {
+                localStorage.setItem(slot.storageKey, valor);
+            }
+        }
+
+        function obterNomeOperadorVisivel(operadorId) {
+            const slot = tempWorkerSlots.find(s => s.id === operadorId);
+            if (slot) {
+                const saved = localStorage.getItem(slot.storageKey);
+                if (saved && saved.trim() !== '') return saved.trim();
+                return 'Não Atribuído';
+            }
+            return operadorId;
+        }
+
         // Restaurar as notas livres gravadas no computador
         document.addEventListener('DOMContentLoaded', () => {
             const notas = localStorage.getItem('prf_notas_kanban');
@@ -1754,6 +1858,14 @@
                 const textEl = document.getElementById('free-text-board');
                 if (textEl) textEl.value = notas;
             }
+
+            tempWorkerSlots.forEach(slot => {
+                const savedName = localStorage.getItem(slot.storageKey);
+                const inputEl = document.getElementById(slot.inputId);
+                if (inputEl && savedName !== null) {
+                    inputEl.value = savedName;
+                }
+            });
         });
 
         // =====================================================
@@ -1834,6 +1946,10 @@
                 
                 const freeText = document.getElementById('free-text-board');
                 if(freeText) freeText.setAttribute('readonly', 'true');
+
+                document.querySelectorAll('.temp-worker-input').forEach(inp => {
+                    inp.setAttribute('readonly', 'true');
+                });
             }
         }
 
@@ -2006,6 +2122,46 @@
                 }
             });
 
+            // Incluir também os trabalhadores temporários que tenham nome preenchido
+            tempWorkerSlots.forEach(slot => {
+                const nomeTemp = (localStorage.getItem(slot.storageKey) || '').trim();
+                if (!nomeTemp) return;
+
+                const obrasTemp = todasAsObras.filter(o => {
+                    const matchTemp = o.trabalhador === slot.id;
+                    const f = String(o.fase || '');
+                    const isMainProducao = (f === 'Produção' || f === 'Em Fila' || f === 'Pendente');
+                    return matchTemp && isMainProducao;
+                });
+
+                if (obrasTemp.length > 0) {
+                    obrasTemp.forEach((o, index) => {
+                        let desc = o.referencia || '';
+                        if(o.comentarios && o.comentarios.trim() !== '') {
+                            desc += '\n' + o.comentarios;
+                        }
+
+                        html += `
+                        <tr data-card-id="${o.id}">
+                            ${index === 0 ? `<td rowspan="${obrasTemp.length}" style="background:#f4f6f8;"><b>${escapeHTML(nomeTemp)}</b></td>` : ''}
+                            <td><input type="text" class="briefing-input b-obra" value="${escapeHTML(o.obra_ref || '')}" readonly></td>
+                            <td><textarea class="briefing-input b-trab" rows="2" ${attrReadonly}>${escapeHTML(desc)}</textarea></td>
+                            <td><input type="text" class="briefing-input b-est estado-red" placeholder="" ${attrReadonly}></td>
+                        </tr>
+                        `;
+                    });
+                } else {
+                    html += `
+                    <tr data-worker="${escapeHTML(nomeTemp)}">
+                        <td style="background:#f4f6f8;"><b>${escapeHTML(nomeTemp)}</b></td>
+                        <td><input type="text" class="briefing-input" placeholder="..." ${attrReadonly}></td>
+                        <td><textarea class="briefing-input" rows="2" placeholder="Escrever tarefa..." ${attrReadonly}></textarea></td>
+                        <td><input type="text" class="briefing-input estado-red" placeholder="" ${attrReadonly}></td>
+                    </tr>
+                    `;
+                }
+            });
+
             tbody.innerHTML = html;
         }
 
@@ -2068,7 +2224,7 @@
                     "Designação": o.referencia, 
                     "Fase Atual": o.fase, 
                     "Setor": o.setor || "Geral",
-                    "Trabalhador": o.trabalhador,
+                    "Trabalhador": obterNomeOperadorVisivel(o.trabalhador),
                     "Peso (Kg)": pesoFinal, 
                     "Polegadas": polFinal, 
                     "Horas Execução": horasFinalStr,
@@ -2546,7 +2702,8 @@
                 if (activePage === 'page-kanban') {
                     let mostrar = true; 
                     if (queryMain) {
-                        const texto = `${o.obra_ref||''} ${o.referencia||''} ${o.trabalhador||''} ${o.comentarios||''} ${o.prioridade||''} ${o.material||''}`.toLowerCase();
+                        const nomeTrabVisivel = obterNomeOperadorVisivel(o.trabalhador || '');
+                        const texto = `${o.obra_ref||''} ${o.referencia||''} ${o.trabalhador||''} ${nomeTrabVisivel} ${o.comentarios||''} ${o.prioridade||''} ${o.material||''}`.toLowerCase();
                         if (!texto.includes(queryMain)) mostrar = false;
                     }
                     if (mostrar) renderCartaoMain(o);
@@ -2577,7 +2734,8 @@
             }
 
             const resultados = todasAsObras.filter(o => {
-                const searchStr = `${o.obra_ref||''} ${o.referencia||''} ${o.trabalhador||''} ${o.fase||''}`.toLowerCase();
+                const nomeTrabVisivel = obterNomeOperadorVisivel(o.trabalhador || '');
+                const searchStr = `${o.obra_ref||''} ${o.referencia||''} ${o.trabalhador||''} ${nomeTrabVisivel} ${o.fase||''}`.toLowerCase();
                 return searchStr.includes(query);
             });
             
@@ -2589,6 +2747,7 @@
                 const pesoHistorico = parseFloat(String(o.kg !== undefined && o.kg !== null ? o.kg : (o.toneladas || 0)).replace(',', '.')) || 0;
                 const polHistorico = parseFloat(String(o.polegadas || '0').replace(',', '.')) || 0;
                 const dataShow = o.data_criacao ? ` | 📅 ${formatarDataVisivel(o.data_criacao)}` : '';
+                const nomeTrabVisivel = obterNomeOperadorVisivel(o.trabalhador || 'Não Atribuído');
                 return `
                 <div class="consult-item">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -2596,7 +2755,7 @@
                         <span style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: ${o.fase === 'Arquivado' ? '#555' : 'var(--prf-blue)'}; color: white;">fase: ${escapeHTML(o.fase)}</span>
                     </div>
                     <div style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">
-                        ⚖️ <b>${Number(pesoHistorico.toFixed(2))}</b> Kg | 📏 <b>${Number(polHistorico.toFixed(2))}"</b> | 👷 Operador: <b>${escapeHTML(o.trabalhador || 'Não Atribuído')}</b> | 🏷️ Prioridade: <b>${escapeHTML(o.prioridade || 'Normal')}</b> ${dataShow}
+                        ⚖️ <b>${Number(pesoHistorico.toFixed(2))}</b> Kg | 📏 <b>${Number(polHistorico.toFixed(2))}"</b> | 👷 Operador: <b>${escapeHTML(nomeTrabVisivel)}</b> | 🏷️ Prioridade: <b>${escapeHTML(o.prioridade || 'Normal')}</b> ${dataShow}
                     </div>
                 </div>
                 `;
@@ -2660,13 +2819,19 @@
                         else trackLabel = novoSetor.replace(/-/g, ' ');
                     } else {
                         if (novoSetor === 'Interno' || novoSetor === 'Externo') trackLabel = `Tratamento ${novoSetor}`;
-                        else if (novoOperador && novoOperador !== 'Não Atribuído') trackLabel = novoOperador;
+                        else if (novoOperador && novoOperador !== 'Não Atribuído') {
+                            const nomeVisivel = obterNomeOperadorVisivel(novoOperador);
+                            trackLabel = (nomeVisivel && nomeVisivel !== 'Não Atribuído') ? nomeVisivel : '';
+                        }
                         else trackLabel = novaFase;
                     }
                     
                     let currentRastreio = todasAsObras[idx].rastreio || '';
                     if (!currentRastreio && todasAsObras[idx].trabalhador && todasAsObras[idx].trabalhador !== 'Não Atribuído') {
-                        currentRastreio = todasAsObras[idx].trabalhador;
+                        const antigoVisivel = obterNomeOperadorVisivel(todasAsObras[idx].trabalhador);
+                        if (antigoVisivel && antigoVisivel !== 'Não Atribuído') {
+                            currentRastreio = antigoVisivel;
+                        }
                     }
                     
                     let elements = currentRastreio.split('//').map(e => e.trim()).filter(e => e !== '');
@@ -2696,6 +2861,8 @@
                             trabalhador: novoOperador 
                         }).eq('id', cardId);
                     }
+
+                    renderizarKanbanComFiltro();
                 }
                 
                 setTimeout(atualizarTamanhoScrollTopo, 100);
@@ -2734,7 +2901,7 @@
                     
                     const safeObra = escapeHTML(c.obra_ref);
                     const safeRef = escapeHTML(c.referencia);
-                    const safeTrab = escapeHTML(t);
+                    const safeTrab = escapeHTML(obterNomeOperadorVisivel(t));
                     const bdg = c.obra_ref ? `<div class="obra-badge">${safeObra}</div>` : '';
                     
                     const vKg = parseFloat(String(c.kg !== undefined && c.kg !== null ? c.kg : (c.toneladas || 0)).replace(',', '.')) || 0; 
@@ -2889,7 +3056,7 @@
             document.getElementById('details-material').innerText = c.material || 'N/A';
 
             const timelineDiv = document.getElementById('details-timeline');
-            let trackStr = c.rastreio || c.trabalhador || 'Não Atribuído';
+            let trackStr = c.rastreio || obterNomeOperadorVisivel(c.trabalhador || 'Não Atribuído');
             let steps = trackStr.split('//').map(s => s.trim()).filter(s => s !== '');
             
             if (steps.length > 0) {
@@ -2942,7 +3109,10 @@
             document.getElementById('edit-date').value = dateVal;
             
             let currentRast = rastreio || '';
-            if (!currentRast && trabalhadorAtual && trabalhadorAtual !== 'Não Atribuído') currentRast = trabalhadorAtual;
+            if (!currentRast && trabalhadorAtual && trabalhadorAtual !== 'Não Atribuído') {
+                const trabVisivel = obterNomeOperadorVisivel(trabalhadorAtual);
+                if (trabVisivel !== 'Não Atribuído') currentRast = trabVisivel;
+            }
             
             document.getElementById('edit-rastreio-current').value = currentRast;
             document.getElementById('edit-rastreio-add').value = '';
@@ -3039,18 +3209,22 @@
             
             // Contadores de Unidades por Categoria
             let unidMaxima = 0; let unidLaranja = 0; let unidAmarelo = 0; 
+            let unidSoldadora = 0;
             let unidNormal = 0; let unidRaiox = 0; let unidRetrabalhoCat = 0;
             
             // Contadores de Horas (AGORA SOMA MINUTOS TOTAIS PARA PRECISÃO)
             let minsMaxima = 0; let minsLaranja = 0; let minsAmarelo = 0; 
+            let minsSoldadora = 0;
             let minsNormal = 0; let minsRaiox = 0; let minsRetrabalhoCat = 0;
 
             // Contadores de KGs por Categoria
             let kgMaxima = 0; let kgLaranja = 0; let kgAmarelo = 0; 
+            let kgSoldadora = 0;
             let kgNormal = 0; let kgRaiox = 0; let kgRetrabalhoCat = 0;
 
             // Contadores de Polegadas por Categoria
             let polMaxima = 0; let polLaranja = 0; let polAmarelo = 0; 
+            let polSoldadora = 0;
             let polNormal = 0; let polRaiox = 0; let polRetrabalhoCat = 0;
 
             todasAsObras.forEach(o => {
@@ -3076,6 +3250,9 @@
                     }
                     else if (prioPura.includes('amarelo') || prioPura.includes('pintura')) { 
                         unidAmarelo++; minsAmarelo += mins; kgAmarelo += peso; polAmarelo += polegadas; 
+                    }
+                    else if (prioPura.includes('soldadora') || prioPura.includes('soldadura')) { 
+                        unidSoldadora++; minsSoldadora += mins; kgSoldadora += peso; polSoldadora += polegadas; 
                     }
                     else if (prioPura.includes('raio x') || prioPura.includes('raiox') || prioPura.includes('roxo')) { 
                         unidRaiox++; minsRaiox += mins; kgRaiox += peso; polRaiox += polegadas; 
@@ -3121,6 +3298,10 @@
             inserirKpiSeguro('kpi-pintura-unid', `${unidAmarelo} Unid`);
             inserirKpiSeguro('kpi-pintura-detalhes', `⚖️ ${Number(kgAmarelo.toFixed(2))} Kg | 📏 ${Number(polAmarelo.toFixed(2))}"`);
             inserirKpiSeguro('kpi-pintura-horas', `⏱️ ${formatarMinutosParaHoras(minsAmarelo)}`);
+
+            inserirKpiSeguro('kpi-soldadora-unid', `${unidSoldadora} Unid`);
+            inserirKpiSeguro('kpi-soldadora-detalhes', `⚖️ ${Number(kgSoldadora.toFixed(2))} Kg | 📏 ${Number(polSoldadora.toFixed(2))}"`);
+            inserirKpiSeguro('kpi-soldadora-horas', `⏱️ ${formatarMinutosParaHoras(minsSoldadora)}`);
             
             inserirKpiSeguro('kpi-normal-unid', `${unidNormal} Unid`);
             inserirKpiSeguro('kpi-normal-detalhes', `⚖️ ${Number(kgNormal.toFixed(2))} Kg | 📏 ${Number(polNormal.toFixed(2))}"`);
